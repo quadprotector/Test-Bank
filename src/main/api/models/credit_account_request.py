@@ -1,0 +1,6 @@
+from src.main.api.models.base_model import BaseModel
+
+class CreditAccountRequest(BaseModel):
+    accountId: int
+    amount: float | int
+    termMonths: int
