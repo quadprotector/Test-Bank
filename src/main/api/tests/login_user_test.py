@@ -7,11 +7,11 @@ class TestLoginUser:
         login_user_request = LoginUserRequest(username="admin", password="123456")
         response = api_manager.admin_steps.login_user(login_user_request)
 
-        assert login_user_request.username == response.user.username
-        assert response.user.role == "ROLE_ADMIN"
+        assert login_user_request.username == response.user.username, f'Юзернейм {login_user_request.username}, ожидали {response.user.username}'
+        assert response.user.role == "ROLE_ADMIN", f'Роль {response.user.role}, ожидали ROLE_ADMIN'
 
     def test_login_user(self, api_manager, create_user_request):
         response = api_manager.admin_steps.login_user(create_user_request)
 
-        assert create_user_request.username == response.user.username
-        assert response.user.role == "ROLE_USER"
+        assert create_user_request.username == response.user.username, f'Юзернейм {create_user_request.username}, ожидали {response.user.username}'
+        assert response.user.role == "ROLE_USER", f'Роль {response.user.role}, ожидали ROLE_USER'
